@@ -1,0 +1,31 @@
+[project]
+name = "pluggable-rag-lab"
+version = "0.1.0"
+description = "A pluggable retrieval, routing and agent framework over arXiv papers"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+requires-python = ">=3.11"
+authors = [{ name = "Panos Soustas" }]
+dependencies = [
+    "httpx>=0.29.0",
+    "numpy>=2.4.6",
+    "pydantic>=2.14.4",
+    "pydantic-settings[yaml]>=2.16.3",
+]
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/raglab"]
+
+[dependency-groups]
+dev = [
+    "mypy>=2.4.1",
+    "pre-commit>=4.7.0",
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+    "types-pyyaml>=6.0.12.20261122",
+]
